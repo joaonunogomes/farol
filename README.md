@@ -35,7 +35,8 @@ If you've ever wanted your API requests to live *next to* the code they test, th
 - **Sync to any folder** — Link a collection or environment to any folder on your computer (e.g. inside a git repo) so it lives right next to the code it tests
 - **Git-friendly** — Human-readable diffs, a branch per feature, PR reviews for API changes
 - **Environments** — Switch between dev/staging/prod with variable substitution (`{{baseUrl}}`), each with an optional color to keep them visually distinct
-- **Authentication** — Basic, Bearer, API Key, and OAuth 2.0 (Authorization Code, PKCE, Client Credentials, Password, Refresh Token)
+- **Authentication** — Basic, Bearer, API Key, and OAuth 2.0 (Authorization Code, PKCE, Client Credentials, Password, Refresh Token) with automatic token refresh on expiry
+- **HashiCorp Vault secrets** — Point a variable at a Vault secret with a `vault://` reference instead of storing the value
 - **Variable substitution** — Use `{{variables}}` in URLs, headers, body, and auth fields
 - **Dynamic variables** — `{{$guid}}`, `{{$timestamp}}`, `{{$isoTimestamp}}`, `{{$randomInt}}`, `{{$randomCompanyName}}`
 - **Scripts & tests** — Pre-request and post-response JavaScript with assertions via `ac.test()`
@@ -112,9 +113,19 @@ Create a request, pick a method, type a URL, and hit **Send**. Use `{{variables}
 
 Define an environment per target (e.g. `dev`, `prod`) with variables like `baseUrl` and `token`. Switch the active environment from the header dropdown; a per-environment color keeps prod visually distinct so you don't fire a test at the wrong place.
 
+#### HashiCorp Vault secrets
+
+In the environment, set the **Vault address** to your HashiCorp Vault address, then set a variable's value to a Vault reference:
+
+```
+vault://secret/farol/envs/ENV_NAME#variable_name
+```
+
+Use the variable as usual (`{{variable_name}}`); the value is read from Vault when the request is sent.
+
 ### 5. Authentication
 
-Configure auth at the request or collection level: **Basic**, **Bearer**, **API Key**, or **OAuth 2.0** (Authorization Code, PKCE, Client Credentials, Password, and Refresh Token flows). OAuth tokens are fetched and cached for you, with a Token Status panel showing the active token, type, and expiry.
+Configure auth at the request or collection level: **Basic**, **Bearer**, **API Key**, or **OAuth 2.0** (Authorization Code, PKCE, Client Credentials, Password, and Refresh Token flows). OAuth tokens are fetched and cached for you, with a Token Status panel showing the active token, type, and expiry. When a cached token has expired (or is within 30 seconds of expiring), it is **refreshed automatically** right before the request is sent — using the refresh token when the provider issued one, or by re-running the grant for Client Credentials and Password flows. Authorization Code / PKCE tokens without a refresh token still need a click on **Get Token**.
 
 ### 6. Bring in what you already have
 
