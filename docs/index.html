@@ -183,6 +183,9 @@
   .feat h3{font-family:"Inter";font-weight:600;font-size:17.5px;letter-spacing:0}
   .feat p{color:var(--subtext);font-size:15px}
   .feat .kbd{font-family:"JetBrains Mono";font-size:13px;color:var(--peach)}
+  .feat-wide{grid-column:1/-1}
+  .feat-wide .kbd{overflow-wrap:anywhere}
+  .feat .new{margin-left:8px;padding:2px 9px;border:1px solid var(--green);border-radius:999px;font-family:"JetBrains Mono";font-size:11px;font-weight:500;color:var(--green);vertical-align:middle}
 
   /* ---------- showcase ---------- */
   .shot{margin-top:44px;border:1px solid var(--surface2);border-radius:16px;overflow:hidden;background:var(--mantle);box-shadow:0 30px 70px -34px rgba(0,0,0,.8)}
@@ -471,6 +474,11 @@
         <h3>No database</h3>
         <p>There's nothing to migrate or corrupt. The filesystem is the store, and text is the format.</p>
       </div>
+      <div class="feat feat-wide">
+        <svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>
+        <h3>HashiCorp Vault secrets <span class="new" data-until="2027-01-10">New</span></h3>
+        <p>Set the Vault address on an environment and point any variable at a secret: <span class="kbd">vault://secret/farol/envs/ENV_NAME#variable_name</span>. The value is read from Vault when the request is sent — never written to disk.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -622,6 +630,11 @@
       });
     });
   })();
+
+  // "New" tags expire: each is removed once its data-until date has passed.
+  document.querySelectorAll('.new[data-until]').forEach(function(el){
+    if(new Date() >= new Date(el.dataset.until)) el.remove();
+  });
 </script>
 </body>
 </html>
