@@ -183,6 +183,7 @@
   .feat h3{font-family:"Inter";font-weight:600;font-size:17.5px;letter-spacing:0}
   .feat p{color:var(--subtext);font-size:15px}
   .feat .kbd{font-family:"JetBrains Mono";font-size:13px;color:var(--peach)}
+  .feat p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
   .feat-wide{grid-column:1/-1}
   .feat-wide .kbd{overflow-wrap:anywhere}
   .feat .new{margin-left:8px;padding:2px 9px;border:1px solid var(--green);border-radius:999px;font-family:"JetBrains Mono";font-size:11px;font-weight:500;color:var(--green);vertical-align:middle}
@@ -317,7 +318,7 @@
           Run with Docker
         </a>
       </div>
-      <p class="cta-sub"><span class="plat">macOS · Windows · Docker</span> — MIT licensed, free forever.</p>
+      <p class="cta-sub"><span class="plat">macOS · Windows · Docker · Backstage</span> — MIT licensed, free forever.</p>
     </div>
 
     <!-- Boldness spend: the request-file / response panel -->
@@ -483,6 +484,11 @@
         <svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><circle cx="12" cy="11" r="1.6"/><path d="M12 12.6V15"/></svg>
         <h3>1Password secrets <span class="new" data-until="2027-01-10">New</span></h3>
         <p>Enter your 1Password account on an environment and point any variable at a secret reference: <span class="kbd">op://Private/VARIABLE/credential</span>. The value is read through the 1Password desktop app when the request is sent — never written to disk.</p>
+      </div>
+      <div class="feat feat-wide">
+        <svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+        <h3>Backstage plugin <span class="new" data-until="2027-01-10">New</span></h3>
+        <p>Run Farol inside your <a href="https://backstage.io" target="_blank" rel="noopener">Backstage</a> developer portal: the same UI as a page, the same API in the Backstage backend. Install <span class="kbd">@farol-api-client/backstage-plugin</span> and <span class="kbd">@farol-api-client/backstage-plugin-backend</span> from npm — <a href="https://github.com/joaonunogomes/farol#backstage-plugin" target="_blank" rel="noopener">setup guide</a>.</p>
       </div>
     </div>
   </div>

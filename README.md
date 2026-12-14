@@ -79,6 +79,57 @@ Then open **[http://localhost:47821](http://localhost:47821)**.
 
 To pin a specific version, swap `latest` for a version tag, e.g. `:1.0.10`.
 
+### Backstage plugin
+
+Farol also runs inside a [Backstage](https://backstage.io) developer portal. Both packages are public on npm, so no token or private registry is needed:
+
+| Package | Role |
+|---|---|
+| [`@farol-api-client/backstage-plugin`](https://www.npmjs.com/package/@farol-api-client/backstage-plugin) | Frontend plugin, exports `FarolPage` |
+| [`@farol-api-client/backstage-plugin-backend`](https://www.npmjs.com/package/@farol-api-client/backstage-plugin-backend) | Backend plugin, serves Farol's API at `/api/farol` |
+
+**1. Install** (from your Backstage repo root):
+
+```bash
+yarn --cwd packages/app add @farol-api-client/backstage-plugin
+yarn --cwd packages/backend add @farol-api-client/backstage-plugin-backend
+```
+
+**2. Add the page and the backend plugin:**
+
+```tsx
+// packages/app/src/App.tsx
+import { FarolPage } from "@farol-api-client/backstage-plugin";
+// ...inside <FlatRoutes>
+<Route path="/farol" element={<FarolPage />} />
+```
+
+```ts
+// packages/backend/src/index.ts
+backend.add(import("@farol-api-client/backstage-plugin-backend"));
+```
+
+**3. Configure** in `app-config.yaml`:
+
+```yaml
+farol:
+  workspacesDir: /var/lib/farol   # required, server-side folder for the workspace registry + default workspace
+  requestTimeoutMs: 30000         # optional
+  tlsRejectUnauthorized: false    # optional
+  theme:                          # optional, override colors per mode
+    dark:
+      accent: "#00c389"
+```
+
+Requirements: `backend.cors.credentials: true` (the `create-app` default), and a Backstage app on React 18 or 19 with `react-router-dom` 6.
+
+How it differs from the desktop / Docker app:
+
+- **One shared workspace per Backstage instance.** Every user sees the same collections.
+- **"Import from folder" is disabled**, and Vault OIDC login / 1Password desktop-app auth run on the Backstage host, so use tokens or service accounts there.
+- **Mock servers** bind `127.0.0.1` on the Backstage backend host, so they are reachable only from that host.
+- **Scripts are not sandboxed.** Pre-request and post-response scripts run with full Node access inside the Backstage backend process. Only enable the plugin for trusted users.
+
 ## Getting started
 
 ### 1. Point it at a workspace
