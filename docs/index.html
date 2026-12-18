@@ -201,6 +201,8 @@
   .card{background:var(--base);border:1px solid var(--surface2);border-radius:16px;padding:28px;min-width:0}
   .card h3{font-family:"Inter";font-size:19px;font-weight:600;letter-spacing:0;display:flex;align-items:center;gap:10px}
   .card h3 svg{width:22px;height:22px;color:var(--blue)}
+  .card-wide{grid-column:1/-1}
+  .card a:not(.btn){color:var(--blue);text-decoration:underline;text-underline-offset:3px}
   table.plat{width:100%;border-collapse:collapse;margin-top:18px;font-size:14.5px}
   table.plat td{padding:11px 0;border-top:1px solid var(--surface2);color:var(--subtext)}
   table.plat td:first-child{color:var(--text);font-weight:500}
@@ -316,6 +318,10 @@
         <a class="btn btn-ghost" href="#docker">
           <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.98 11.08h2.12a.19.19 0 0 0 .19-.19V9.01a.19.19 0 0 0-.19-.19h-2.12a.19.19 0 0 0-.19.19v1.88c0 .1.08.19.19.19m-2.95 0h2.12a.19.19 0 0 0 .19-.19V9.01a.19.19 0 0 0-.19-.19h-2.12a.19.19 0 0 0-.19.19v1.88c0 .1.08.19.19.19m-2.9 0h2.11a.19.19 0 0 0 .19-.19V9.01a.19.19 0 0 0-.19-.19H8.13a.19.19 0 0 0-.19.19v1.88c0 .1.08.19.19.19m-2.95 0h2.12a.19.19 0 0 0 .19-.19V9.01a.19.19 0 0 0-.19-.19H5.18a.19.19 0 0 0-.19.19v1.88c0 .1.09.19.19.19m2.95-2.73h2.11a.19.19 0 0 0 .19-.19V6.28a.19.19 0 0 0-.19-.19H8.13a.19.19 0 0 0-.19.19v1.88c0 .1.08.19.19.19m2.95 0h2.12a.19.19 0 0 0 .19-.19V6.28a.19.19 0 0 0-.19-.19h-2.12a.19.19 0 0 0-.19.19v1.88c0 .1.08.19.19.19m8.62 1.36c-.06-.05-.67-.51-1.96-.51-.34 0-.68.03-1.02.09-.25-1.72-1.67-2.56-1.74-2.6l-.35-.2-.22.33c-.29.44-.5.94-.62 1.45-.23.98-.09 1.9.41 2.69-.6.34-1.57.42-1.77.43H1.79a.75.75 0 0 0-.75.75c-.03 1.27.18 2.53.63 3.72.5 1.28 1.25 2.22 2.22 2.8 1.09.64 2.86 1.01 4.86 1.01.9 0 1.8-.08 2.69-.24a11.1 11.1 0 0 0 3.51-1.28 9.7 9.7 0 0 0 2.4-1.96c1.14-1.29 1.82-2.73 2.32-4.01h.2c1.38 0 2.23-.55 2.7-1.02.31-.29.55-.65.7-1.05l.1-.29z"/></svg>
           Run with Docker
+        </a>
+        <a class="btn btn-ghost" href="#backstage">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+          Add to Backstage
         </a>
       </div>
       <p class="cta-sub"><span class="plat">macOS · Windows · Docker · Backstage</span> — MIT licensed, free forever.</p>
@@ -524,9 +530,9 @@
 <section id="install" class="install">
   <div class="wrap">
     <div class="sec-lead">
-      <div class="kicker">// two ways to run it</div>
+      <div class="kicker">// three ways to run it</div>
       <h2 class="sec">Install in a minute.</h2>
-      <p>A self-updating desktop app, or a multi-arch Docker image that mounts your own workspace folder.</p>
+      <p>A self-updating desktop app, a multi-arch Docker image that mounts your own workspace folder, or a plugin for your Backstage developer portal.</p>
     </div>
 
     <div class="install-grid">
@@ -577,6 +583,32 @@
           <span id="copy-compose-label">Copy compose file</span>
         </button>
         <p class="open-url">Then open <code>http://localhost:47821</code></p>
+      </div>
+
+      <div class="card card-wide" id="backstage">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+          Backstage plugin
+        </h3>
+        <div class="term">
+          <div class="term-bar"><span class="lamp r"></span><span class="lamp y"></span><span class="lamp g"></span></div>
+<pre><span class="cmt"># from your Backstage repo root</span>
+<span class="prompt">$</span> yarn --cwd packages/app add @farol-api-client/backstage-plugin
+<span class="prompt">$</span> yarn --cwd packages/backend add @farol-api-client/backstage-plugin-backend
+
+<span class="cmt">// packages/app/src/App.tsx</span>
+import { FarolPage } from <span class="url">"@farol-api-client/backstage-plugin"</span>;
+<span class="cmt">// ...inside &lt;FlatRoutes&gt;</span>
+&lt;Route path=<span class="url">"/farol"</span> element={&lt;FarolPage /&gt;} /&gt;
+
+<span class="cmt">// packages/backend/src/index.ts</span>
+backend.add(import(<span class="url">"@farol-api-client/backstage-plugin-backend"</span>));
+
+<span class="cmt"># app-config.yaml</span>
+<span class="k">farol</span><span class="punct">:</span>
+  <span class="k">workspacesDir</span><span class="punct">:</span> /var/lib/farol</pre>
+        </div>
+        <p style="margin-top:14px;font-size:13.5px;color:var(--muted)">One shared workspace per Backstage instance, served at <code>/api/farol</code>. Scripts run unsandboxed in the backend, so enable it only for trusted users — <a href="https://github.com/joaonunogomes/farol#backstage-plugin" target="_blank" rel="noopener">full setup guide</a>.</p>
       </div>
     </div>
   </div>
